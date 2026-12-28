@@ -670,6 +670,26 @@
       overflow-y: auto;
     }
 
+    #filter-overlay .filter-sheet {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding-bottom: 0;
+    }
+
+    .filter-sheet-content {
+      overflow-y: auto;
+      min-height: 0;
+    }
+
+    .filter-sheet-actions {
+      display: flex;
+      flex-shrink: 0;
+      gap: 8px;
+      padding: 12px 0 calc(var(--safe-bottom) + 16px);
+      background: var(--card-bg);
+    }
+
     .filter-overlay.active .filter-sheet {
       transform: translateY(0);
     }
@@ -992,7 +1012,8 @@
 
     <div class="container">
       <div class="search-section">
-        <input type="text" id="input-search" class="input-text" placeholder="食材、料理名で検索..." style="flex-grow: 1;">
+        <input type="text" id="input-search" class="input-text" placeholder="食材、料理名で検索..." style="flex-grow: 1; min-width: 0;">
+        <button id="btn-full-reset" class="btn btn-secondary" type="button" style="width: auto; white-space: nowrap;">全解除</button>
       </div>
 
       <!-- クイックフィルタ用ピル -->
@@ -1423,6 +1444,7 @@
   <!-- フィルター用ボトムシート -->
   <div class="filter-overlay" id="filter-overlay">
     <div class="filter-sheet">
+      <div class="filter-sheet-content">
       <div class="filter-sheet-header">
         <h2 style="margin: 0; font-size: 1.2rem;">絞り込みフィルター</h2>
         <button id="btn-filter-close" class="header-btn" style="width:32px; height:32px;">
@@ -1467,15 +1489,15 @@
         <!-- 動的 -->
       </div>
 
-      <div style="display: flex; gap: 8px; margin-top: 24px;">
+      <button id="btn-filter-save-default" class="btn btn-outline"
+        style="margin-top: 16px; font-size: 0.85rem; padding: 10px;">
+        現在の条件をよく使うフィルターとして保存
+      </button>
+      </div>
+      <div class="filter-sheet-actions">
         <button id="btn-filter-reset" class="btn btn-secondary" style="flex: 1;">リセット</button>
         <button id="btn-filter-apply" class="btn btn-primary" style="flex: 2;">適用する</button>
       </div>
-
-      <button id="btn-filter-save-default" class="btn btn-outline"
-        style="margin-top: 8px; font-size: 0.85rem; padding: 10px;">
-        現在の条件をよく使うフィルターとして保存
-      </button>
     </div>
   </div>
 
@@ -3599,6 +3621,11 @@
         activeFilters.searchQuery = e.target.value;
         renderRecipes();
         scheduleResumeStateSave();
+      });
+
+      document.getElementById('btn-full-reset').addEventListener('click', () => {
+        resetFiltersUI();
+        renderRecipes();
       });
 
       // フィルターシート表示

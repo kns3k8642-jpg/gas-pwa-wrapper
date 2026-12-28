@@ -9,15 +9,15 @@
   "last_commit": "bb148bb 2026-10-17 implementation_complete",
   "last_push": "bb148bb confirmed on master; Pages built and live UI verified 2026-10-17",
   "last_gate": {
-    "at": "2026-10-17T11:31:56.1126421+09:00",
+    "at": "2026-12-28T16:11:26+09:00",
     "diff_summary": [
-      "docs/recipe.html: normalize appliance master and discard invalid cached/default selections",
-      "STATUS, plans, Zeus log: record local and public UI verification",
-      "Original checkout pre-existing GAS and document changes preserved"
+      "docs/recipe.html: full reset and fixed filter actions",
+      "STATUS and handoff: record implementation and verification",
+      "Zeus log: record scope and publication status"
     ],
     "secret_scan": "pass: SECRET_SCAN_OK",
-    "scope_scan": "pass: no raw/web changes; no files over 50MB",
-    "test_result": "Inline syntax and malformed master/cached-ID checks passed; local UI single/multiple/reopen/reset passed; public UI Hotcook 136, Raku 67, both 203, reset 1497, reload selection retained; HTTP 200 and Pages built"
+    "scope_scan": "pass: no raw/web changes or files over 50MB",
+    "test_result": "Chrome mock 390x700: all filters reset, list and reload, fixed action row and apply; scoped static security review passed"
   },
   "last_error": null
 }
